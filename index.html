@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anne Fée des Oracles — Conseil du Jour</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-color: #f9f6f0;
+      --card-bg: #ffffff;
+      --primary: #7a5c43;
+      --primary-hover: #5c432d;
+      --dark-banner: #3b2d23;
+      --gold-accent: #c5a059;
+      --text-main: #000000;
+      --text-muted: #7a6e65;
+    }
+
+    body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      background-color: var(--bg-color);
+      background-image: radial-gradient(#e6ded3 0.8px, transparent 0.8px);
+      background-size: 24px 24px;
+      color: var(--text-main);
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      min-height: 100vh;
+    }
+
+    /* Grand bandeau supérieur */
+    .top-header {
+      background-color: var(--dark-banner);
+      color: #f9f6f0;
+      padding: 25px 30px;
+      border-bottom: 3px solid var(--gold-accent);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      position: relative;
+    }
+
+    /* Conteneur fluide pour coller le logo au bord gauche */
+    .header-content {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* Image plus grande et collée complètement à gauche */
+    .header-logo {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 120px;
+      width: 120px;
+      border-radius: 50%;
+      border: 3px solid var(--gold-accent);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      object-fit: cover;
+    }
+
+    .header-text {
+      text-align: center;
+    }
+
+    .top-header h1 {
+      font-family: 'Cinzel', serif;
+      margin: 0 0 6px 0;
+      font-size: 34px;
+      letter-spacing: 2px;
+      color: #f3e5d8;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .top-header .subtitle-header {
+      font-style: italic;
+      font-size: 18px;
+      color: var(--gold-accent);
+      margin-bottom: 12px;
+    }
+
+    .top-header .rdv-notice {
+      font-size: 15px;
+      color: #e6ded3;
+      margin-bottom: 18px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .top-header .contact-info {
+      font-size: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .top-header .contact-item {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 8px 18px;
+      border-radius: 20px;
+      border: 1px solid rgba(197, 160, 89, 0.35);
+      transition: background 0.3s ease;
+    }
+
+    .top-header .contact-item:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .top-header a {
+      color: #f9f6f0;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* Adaptation mobile pour petit écran */
+    @media (max-width: 850px) {
+      .header-content {
+        flex-direction: column;
+      }
+      .header-logo {
+        position: static;
+        transform: none;
+        margin-bottom: 15px;
+        height: 100px;
+        width: 100px;
+      }
+    }
+
+    .container {
+      max-width: 620px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      padding: 45px 35px;
+      border-radius: 24px;
+      box-shadow: 0 12px 35px rgba(122, 92, 67, 0.1);
+      border: 1px solid rgba(197, 160, 89, 0.4);
+      margin-bottom: 35px;
+      position: relative;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      border: 1px solid rgba(197, 160, 89, 0.2);
+      border-radius: 16px;
+      pointer-events: none;
+    }
+
+    .illustration {
+      font-size: 38px;
+      margin-bottom: 15px;
+      letter-spacing: 8px;
+    }
+
+    h2.card-title {
+      font-family: 'Cinzel', serif;
+      color: var(--primary);
+      font-size: 28px;
+      margin-top: 0;
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+
+    .divider {
+      width: 80px;
+      height: 2px;
+      background: var(--gold-accent);
+      margin: 15px auto 20px auto;
+    }
+
+    /* Retour au style normal pour la phrase d'introduction */
+    p.subtitle {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 19px;
+      font-weight: normal;
+      color: var(--text-muted);
+      margin-bottom: 30px;
+      line-height: 1.5;
+      -webkit-text-stroke: initial;
+    }
+
+    button {
+      font-family: 'Cinzel', serif;
+      background: linear-gradient(135deg, #8c6a4e, #6a4d35);
+      color: #ffffff;
+      border: 1px solid var(--gold-accent);
+      padding: 16px 36px;
+      border-radius: 30px;
+      font-size: 15px;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 18px rgba(122, 92, 67, 0.25);
+    }
+
+    button:hover:not(:disabled) {
+      background: linear-gradient(135deg, #7a5c43, #5c432d);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(122, 92, 67, 0.35);
+    }
+
+    button:disabled {
+      background: #d4c8be;
+      border-color: #c2b5a9;
+      color: #3b2d23;
+      font-weight: bold;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .result-box {
+      margin-top: 30px;
+      display: none;
+      opacity: 0;
+      transition: opacity 0.8s ease-in-out;
+    }
+
+    .result-box.show {
+      display: block;
+      opacity: 1;
+    }
+
+    .result-image {
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+      margin-bottom: 20px;
+      border: 2px solid var(--gold-accent);
+    }
+
+    .message-text {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 19px;
+      line-height: 1.6;
+      color: #000000;
+      font-weight: bold;
+      padding: 0 10px;
+      -webkit-text-stroke: 0.8px #000000;
+    }
+
+    .news-section {
+      text-align: left;
+      background: var(--card-bg);
+      padding: 30px;
+      border-radius: 20px;
+      border: 1px solid rgba(197, 160, 89, 0.3);
+      box-shadow: 0 8px 25px rgba(122, 92, 67, 0.06);
+    }
+
+    .news-section h2 {
+      font-family: 'Cinzel', serif;
+      color: var(--primary);
+      font-size: 20px;
+      margin-top: 0;
+      border-bottom: 1px solid var(--gold-accent);
+      padding-bottom: 12px;
+      letter-spacing: 1px;
+    }
+
+    .news-item {
+      padding: 12px 0;
+    }
+
+    .news-date {
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      color: var(--gold-accent);
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .news-text {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 18px;
+      font-weight: bold;
+      color: #000000;
+      line-height: 1.4;
+      -webkit-text-stroke: 0.8px #000000;
+    }
+
+    footer {
+      margin-top: 40px;
+      margin-bottom: 20px;
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Bandeau supérieur -->
+  <header class="top-header">
+    <div class="header-content">
+      <img src="imagebandeau.jpg" alt="Anne Fée des Oracles" class="header-logo" onerror="this.src='imagebandeau.png'">
+      
+      <div class="header-text">
+        <h1>Anne Fée des Oracles</h1>
+        <div class="subtitle-header">Guidance, Tirages & Conseils Quotidiens</div>
+        <div class="rdv-notice">✨ Prise de rendez-vous par mail ou téléphone ✨</div>
+        
+        <div class="contact-info">
+          <div class="contact-item">
+            📷 Instagram : <a href="https://instagram.com/annefeedesoracles" target="_blank">@annefeedesoracles</a>
+          </div>
+          <div class="contact-item">
+            📞 Téléphone : <a href="tel:0626353254">06.26.35.32.54</a>
+          </div>
+          <div class="contact-item">
+            ✉️ Mail rendez-vous : <a href="mailto:annefeedesoracles@hotmail.com">annefeedesoracles@hotmail.com</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="card">
+      <div class="illustration">✨ 🔮 ✨</div>
+      <h2 class="card-title">Conseil du Jour</h2>
+      <div class="divider"></div>
+      <p class="subtitle">Prenez une profonde inspiration, recentrez-vous et découvrez le message qui vous est destiné aujourd'hui.</p>
+      
+      <button id="drawBtn" onclick="tirerMessage()">Révéler mon message</button>
+      
+      <div class="result-box" id="resultBox">
+        <img id="cardImage" class="result-image" src="" alt="Illustration du tirage">
+        <div class="message-text" id="messageDisplay"></div>
+      </div>
+    </div>
+
+    <div class="news-section">
+      <h2>📜 Actualités & Événements</h2>
+      <div id="newsList"></div>
+    </div>
+
+    <footer>
+      ✦ Anne Fée des Oracles — Tous droits réservés ✦
+    </footer>
+  </div>
+
+  <script>
+    const tirages = [
+      { message: "Écoutez votre intuition aujourd'hui : elle perçoit déjà ce que votre esprit hésite encore à comprendre.", image: "carte1.jpg" },
+      { message: "Une énergie de renouveau s'installe. Soyez prêt(e) à accueillir les opportunités inattendues.", image: "carte2.jpg" },
+      { message: "Accordez-vous un temps de pause. C'est dans le calme que les réponses les plus claires émergent.", image: "carte3.jpg" },
+      { message: "Un déblocage positif arrive sur votre chemin. Gardez confiance en vos démarches actuelles.", image: "carte4.jpg" },
+      { message: "Laissez aller ce que vous ne pouvez pas contrôler et concentrez votre énergie sur l'instant présent.", image: "carte5.jpg" },
+      { message: "Une communication sincère ou une nouvelle rassurante va apporter de la clarté dans votre journée.", image: "carte6.jpg" },
+      { message: "Prenez soin de vos besoins fondamentaux aujourd'hui : votre bien-être est votre meilleure priorité.", image: "carte7.jpg" },
+      { message: "Faites confiance à vos talents et à votre valeur. Vous êtes exactement là où vous devez être.", image: "carte8.jpg" },
+      { message: "Un choix se présente à vous. Prenez le temps de peser le pour et le contre en toute sérénité.", image: "carte9.jpg" },
+      { message: "Une belle harmonie s'annonce dans vos relations. Ouvrez votre cœur aux échanges chaleureux.", image: "carte10.jpg" },
+      { message: "Ne doutez pas de vos efforts passés : les graines que vous avez semées commencent doucement à germer.", image: "carte11.jpg" },
+      { message: "Protégez votre énergie des tensions extérieures. Entourez-vous de ce qui vous apporte de la joie.", image: "carte12.jpg" },
+      { message: "Un changement subtil mais bénéfique s'opère dans votre perception des choses. Suivez ce mouvement.", image: "carte13.jpg" },
+      { message: "L'inattendu réserve souvent de très belles surprises. Restez ouvert(e) aux coïncidences d'aujourd'hui.", image: "carte14.jpg" },
+      { message: "Vous possédez déjà en vous toute la force nécessaire pour franchir l'étape actuelle. Avancez avec assurance.", image: "carte15.jpg" }
+    ];
+
+    const actualites = [
+      { date: "21 Août 2026", texte: "Bienvenue sur notre nouvel espace de tirage et de conseil quotidien !" }
+    ];
+
+    function tirerMessage() {
+      const btn = document.getElementById('drawBtn');
+      const resultBox = document.getElementById('resultBox');
+      const display = document.getElementById('messageDisplay');
+      const img = document.getElementById('cardImage');
+
+      const index = Math.floor(Math.random() * tirages.length);
+      const tirageChoisi = tirages[index];
+
+      display.innerText = `« ${tirageChoisi.message} »`;
+      img.src = tirageChoisi.image;
+
+      resultBox.classList.add('show');
+
+      btn.disabled = true;
+      btn.innerHTML = "<b>Message du jour révélé</b>";
+    }
+
+    function afficherActualites() {
+      const container = document.getElementById('newsList');
+      container.innerHTML = actualites.map(item => `
+        <div class="news-item">
+          <div class="news-date">${item.date}</div>
+          <div class="news-text"><b>${item.texte}</b></div>
+        </div>
+      `).join('');
+    }
+
+    afficherActualites();
+  </script>
+
+</body>
+</html>
